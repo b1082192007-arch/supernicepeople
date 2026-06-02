@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任務管理 | CampusFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">CampusFlow</div>
+        <ul>
+            <li><a href="/">儀表板</a></li>
+            <li><a href="/tasks_page">任務管理</a></li>
+            <li><a href="/pomodoro">番茄鐘</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h2>新增學習任務</h2>
+            <form id="task-form">
+                <div class="form-group">
+                    <label>任務名稱</label>
+                    <input type="text" id="title" placeholder="例如：計概期中作業" required>
+                </div>
+                <div class="form-group">
+                    <label>學分權重 (1-4)</label>
+                    <input type="number" id="credits" min="1" max="4" value="2" required>
+                </div>
+                <div class="form-group">
+                    <label>截止日期</label>
+                    <input type="date" id="deadline" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">新增任務</button>
+            </form>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <h2>所有任務</h2>
+            <div id="all-tasks-list">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

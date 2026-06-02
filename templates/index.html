@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFlow | 大學生任務與生活導航</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">CampusFlow</div>
+        <ul>
+            <li><a href="/">儀表板</a></li>
+            <li><a href="/tasks_page">任務管理</a></li>
+            <li><a href="/pomodoro">番茄鐘</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>歡迎回來，今日事今日畢。</h1>
+            <p style="color: var(--text-dim)">系統已根據學分與截止日為您排定優先順序。</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <section class="card">
+                <h2>今日智慧清單</h2>
+                <div id="task-list">
+                    <!-- Tasks will be loaded here via JS -->
+                    <p>載入中...</p>
+                </div>
+            </section>
+
+            <section>
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h2>全球同頻專注中</h2>
+                    <div id="global-map">
+                        <!-- Stars will be animated here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>今日靈籤</h2>
+                    <div id="fortune-container" style="text-align: center; padding: 1rem;">
+                        <p id="fortune-text">完成一次專注後即可抽籤...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

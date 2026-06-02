@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>番茄鐘 | CampusFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">CampusFlow</div>
+        <ul>
+            <li><a href="/">儀表板</a></li>
+            <li><a href="/tasks_page">任務管理</a></li>
+            <li><a href="/pomodoro">番茄鐘</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="timer-container card">
+            <h2>深層專注模式</h2>
+            
+            <div class="avatar-container" id="avatar-box">
+                <div class="avatar-placeholder">
+                    [學生像素角色]<br>讀書中...
+                </div>
+            </div>
+
+            <div id="timer">25:00</div>
+
+            <div class="controls">
+                <button id="start-btn" class="btn btn-primary">開始專注</button>
+                <button id="reset-btn" class="btn" style="background: #475569; color: white;">重設</button>
+            </div>
+
+            <p id="evolve-msg" style="margin-top: 1rem; color: var(--secondary); display: none;">
+                ✨ 專注力爆發！角色正在進化... ✨
+            </p>
+        </div>
+
+        <!-- Omen Modal (Simplified) -->
+        <div id="omen-modal" class="card" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 200; width: 300px; text-align: center;">
+            <h2 style="color: var(--accent)">專注達成！</h2>
+            <p id="omen-result" style="font-size: 1.2rem; margin: 1rem 0;"></p>
+            <button onclick="document.getElementById('omen-modal').style.display='none'" class="btn btn-primary">收下靈籤</button>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
